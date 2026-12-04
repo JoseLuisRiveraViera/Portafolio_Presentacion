@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, BriefcaseBusiness, Focus, Github, GraduationCap, Lightbulb, Linkedin, TrendingUp, UsersRound } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { ProjectEntry } from "@/components/project-entry";
+import { RevealWords } from "@/components/reveal-words";
 import { socialLinks } from "@/lib/portfolio";
 import { getProjects } from "@/lib/portfolio-content";
 import { getLocale } from "@/lib/server-locale";
@@ -13,8 +14,10 @@ const approachIcons = [Lightbulb, TrendingUp, UsersRound, Focus];
 const displayUrl = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 function SectionEyebrow({ index, label }: { index: string; label: string }) {
-  return <p className="section-eyebrow"><span aria-hidden="true">{index}</span>{label}</p>;
+  return <p className="section-eyebrow" data-reveal="copy"><span aria-hidden="true">{index}</span>{label}</p>;
 }
+
+const headingPeriod = <span className="heading-accent">.</span>;
 
 export default async function PortfolioPage() {
   const locale = await getLocale();
@@ -56,12 +59,12 @@ export default async function PortfolioPage() {
       </section>
 
       <section id="projects" className="page-width projects-section" aria-labelledby="projects-title">
-        <div className="section-heading" data-reveal="copy">
+        <div className="section-heading">
           <div>
             <SectionEyebrow index="01" label={t.projects.eyebrow} />
-            <h2 id="projects-title">{t.projects.heading}<span>.</span></h2>
+            <h2 id="projects-title" data-reveal="words"><RevealWords text={t.projects.heading} suffix={headingPeriod} /></h2>
           </div>
-          <p>{t.projects.intro} <br />{t.projects.selection}</p>
+          <p data-reveal="copy" data-reveal-delay={120}>{t.projects.intro} <br />{t.projects.selection}</p>
         </div>
         <div className="projects-grid">
           {projects.map((project, index) => <ProjectEntry key={project.title} project={project} locale={locale} index={index} />)}
@@ -142,11 +145,11 @@ export default async function PortfolioPage() {
       <section id="about" className="about-section" aria-labelledby="about-title">
         <div className="page-width about-content">
           <div className="about-layout">
-            <div className="about-copy" data-reveal="copy">
+            <div className="about-copy">
               <SectionEyebrow index="02" label={t.about.eyebrow} />
-              <h2 id="about-title">{t.about.heading}<span>.</span></h2>
-              {t.about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              <div className="about-socials">
+              <h2 id="about-title" data-reveal="words"><RevealWords text={t.about.heading} suffix={headingPeriod} /></h2>
+              {t.about.paragraphs.map((paragraph, index) => <p key={paragraph} data-reveal="copy" data-reveal-delay={80 + index * 50}>{paragraph}</p>)}
+              <div className="about-socials" data-reveal="copy" data-reveal-delay={140}>
                 <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="secondary-link secondary-link--compact"><Linkedin size={17} aria-hidden="true" /> LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></a>
                 <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className="secondary-link secondary-link--compact"><Github size={17} aria-hidden="true" /> GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
               </div>
@@ -171,10 +174,10 @@ export default async function PortfolioPage() {
           </div>
 
           <section className="experience-education" aria-labelledby="background-title">
-            <div className="section-heading" data-reveal="copy">
+            <div className="section-heading">
               <div>
                 <SectionEyebrow index="03" label={t.about.backgroundEyebrow} />
-                <h3 id="background-title">{t.about.background}<span>.</span></h3>
+                <h3 id="background-title" data-reveal="words"><RevealWords text={t.about.background} suffix={headingPeriod} /></h3>
               </div>
             </div>
             <div className="background-columns">
@@ -211,12 +214,12 @@ export default async function PortfolioPage() {
 
       <section id="contact" className="contact-section" aria-labelledby="contact-title">
         <div className="page-width contact-layout">
-          <div className="contact-copy" data-reveal="copy">
+          <div className="contact-copy">
             <SectionEyebrow index="04" label={t.contact.eyebrow} />
-            <h2 id="contact-title">{t.contact.question}<br /><span>{t.contact.heading}</span></h2>
-            <p className="contact-intro">{t.contact.intro}<br />{t.contact.description}</p>
-            <p className="contact-channels-label">{t.contact.channels}</p>
-            <ul className="contact-channels">
+            <h2 id="contact-title" data-reveal="words"><RevealWords text={t.contact.question} /><br /><span className="heading-accent"><RevealWords text={t.contact.heading} /></span></h2>
+            <p className="contact-intro" data-reveal="copy" data-reveal-delay={100}>{t.contact.intro}<br />{t.contact.description}</p>
+            <p className="contact-channels-label" data-reveal="copy" data-reveal-delay={120}>{t.contact.channels}</p>
+            <ul className="contact-channels" data-reveal="copy" data-reveal-delay={140}>
               <li>
                 <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="contact-channel" aria-label={`LinkedIn (${t.common.newTab})`}>
                   <span className="contact-channel-icon"><Linkedin size={18} aria-hidden="true" /></span>
@@ -233,7 +236,7 @@ export default async function PortfolioPage() {
               </li>
             </ul>
           </div>
-          <div className="contact-card">
+          <div className="contact-card" data-reveal="copy" data-reveal-delay={80}>
             <ContactForm />
           </div>
         </div>

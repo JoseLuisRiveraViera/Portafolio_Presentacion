@@ -5,7 +5,7 @@ import type { PortfolioProject } from "@/lib/portfolio";
 import type { Locale } from "@/lib/locale";
 import { messages } from "@/lib/messages";
 
-function ProjectCover({ project }: { project: PortfolioProject }) {
+function ProjectCover({ project, viewsLabel }: { project: PortfolioProject; viewsLabel: string }) {
   return (
     <>
       {project.screens?.length ? (
@@ -22,7 +22,12 @@ function ProjectCover({ project }: { project: PortfolioProject }) {
         <Image src={project.image} alt={project.alt} fill unoptimized loading="eager" sizes="(max-width: 760px) 90vw, 600px" className="object-contain" />
       )}
       <span className="project-image-arrow" aria-hidden="true">
-        {project.images?.length ? <Images size={19} /> : <ArrowUpRight size={20} />}
+        {project.images?.length ? (
+          <>
+            <Images size={18} />
+            <span className="project-image-count">{project.images.length} {viewsLabel}</span>
+          </>
+        ) : <ArrowUpRight size={20} />}
       </span>
     </>
   );
@@ -51,11 +56,11 @@ export function ProjectEntry({ project, locale, index }: { project: PortfolioPro
       <div className="project-media" data-reveal="media" data-reveal-delay={revealDelay}>
         {gallery ? (
           <ProjectModal {...gallery} triggerLabel={`${t.projects.explore} ${project.title}`} triggerClassName="project-image">
-            <ProjectCover project={project} />
+            <ProjectCover project={project} viewsLabel={t.projects.views} />
           </ProjectModal>
         ) : (
           <a href={project.href} target="_blank" rel="noopener noreferrer" className="project-image" aria-label={`${t.projects.view} ${project.title} (${t.common.newTab})`}>
-            <ProjectCover project={project} />
+            <ProjectCover project={project} viewsLabel={t.projects.views} />
           </a>
         )}
       </div>

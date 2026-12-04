@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
 import { SitePreferencesProvider } from "@/components/site-preferences";
 import { getLocale } from "@/lib/server-locale";
@@ -6,11 +6,23 @@ import { messages } from "@/lib/messages";
 import "./globals.css";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://portafolio-presentation.vercel.app";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  return messages[locale].metadata;
+  const { title, description } = messages[locale].metadata;
+  return {
+    title,
+    description,
+    metadataBase: new URL(siteUrl),
+    // The preview image comes from app/opengraph-image.tsx.
+    openGraph: { type: "website", siteName: "JLRV.dev", title, description, url: "/" },
+    twitter: { card: "summary_large_image", title, description },
+  };
 }
+
+// Light is the initial theme; SitePreferences updates this colour when the theme changes.
+export const viewport: Viewport = { themeColor: "#fafafa" };
 
 export default async function RootLayout({
   children,

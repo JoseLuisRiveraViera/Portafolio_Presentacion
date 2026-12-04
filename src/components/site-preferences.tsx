@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useEffect, useTransition, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useTransition, type MouseEvent, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { ThemeProvider, useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
 import * as Select from "@radix-ui/react-select";
@@ -33,10 +34,46 @@ export function SitePreferences() {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 
+  // The mobile browser bar follows the chosen theme.
+  useEffect(() => {
+    if (!resolvedTheme) return;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", resolvedTheme === "dark" ? "#171517" : "#fafafa");
+  }, [resolvedTheme]);
+
   function changeLanguage(value: string) {
     if (!isLocale(value) || value === locale) return;
     document.cookie = `${localeCookie}=${value}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
     startTransition(() => router.refresh());
+  }
+
+  // The new theme spreads as a circle from the toggle when the browser supports view transitions.
+  function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
+    const next = resolvedTheme === "dark" ? "light" : "dark";
+    const root = document.documentElement;
+    const reduceMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (typeof document.startViewTransition !== "function" || reduceMotion) {
+      setTheme(next);
+      return;
+    }
+
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    const transition = document.startViewTransition(() => {
+      root.classList.remove("light", "dark");
+      root.classList.add(next);
+      root.style.colorScheme = next;
+      flushSync(() => setTheme(next));
+    });
+    transition.ready
+      .then(() => {
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 680, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
+        );
+      })
+      .catch(() => {});
   }
 
   return (
@@ -64,7 +101,7 @@ export function SitePreferences() {
           </Select.Content>
         </Select.Portal>
       </Select.Root>
-      <button type="button" className="theme-toggle" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+      <button type="button" className="theme-toggle" onClick={toggleTheme}>
         <Moon size={18} className="theme-when-light" aria-hidden="true" />
         <Sun size={18} className="theme-when-dark" aria-hidden="true" />
         <span className="sr-only theme-when-light">{t.preferences.dark}</span>

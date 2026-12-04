@@ -26,7 +26,7 @@ export function PortfolioMotion() {
       document.querySelectorAll<HTMLElement>("[data-reveal]"),
     ).filter((element) => !element.closest(interactiveSelector));
     const revealed = new Set<Element>();
-    const animations = new Map<Element, Animation>();
+    const animations = new Map<Element, Animation[]>();
     const navLinks = Array.from(
       document.querySelectorAll<HTMLAnchorElement>('.main-nav a[href^="#"]'),
     );
@@ -55,7 +55,7 @@ export function PortfolioMotion() {
       document.visibilityState !== "hidden";
 
     const cancelAnimations = () => {
-      animations.forEach((animation) => animation.cancel());
+      animations.forEach((group) => group.forEach((animation) => animation.cancel()));
       animations.clear();
     };
 
@@ -160,14 +160,16 @@ export function PortfolioMotion() {
           if (!canAnimate()) return;
 
           entries.forEach((entry) => {
-            const activeAnimation = animations.get(entry.target);
+            const activeGroup = animations.get(entry.target);
             if (!entry.isIntersecting) {
-              activeAnimation?.pause();
+              activeGroup?.forEach((animation) => animation.pause());
               return;
             }
 
             if (revealed.has(entry.target)) {
-              if (activeAnimation?.playState === "paused") activeAnimation.play();
+              activeGroup?.forEach((animation) => {
+                if (animation.playState === "paused") animation.play();
+              });
               return;
             }
 
@@ -179,6 +181,46 @@ export function PortfolioMotion() {
               ? Math.min(140, Math.max(0, requestedDelay))
               : 0;
             const kind = element.dataset.reveal;
+
+            const releaseAnimation = () => {
+              animations.delete(element);
+              observer?.unobserve(element);
+            };
+
+            // Headings: each masked word rises in turn (see RevealWords).
+            if (kind === "words") {
+              const words = Array.from(
+                element.querySelectorAll<HTMLElement>(".reveal-word > span"),
+              );
+              try {
+                const group = words.map((word, index) =>
+                  word.animate(
+                    [
+                      { transform: "translateY(110%)", opacity: 0 },
+                      { transform: "translateY(0)", opacity: 1 },
+                    ],
+                    {
+                      duration: 860,
+                      delay: delay + index * 70,
+                      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                      fill: "backwards",
+                    },
+                  ),
+                );
+                if (group.length === 0) {
+                  releaseAnimation();
+                  return;
+                }
+                animations.set(element, group);
+                const last = group[group.length - 1];
+                last.onfinish = releaseAnimation;
+                last.oncancel = releaseAnimation;
+              } catch {
+                releaseAnimation();
+              }
+              return;
+            }
+
             const keyframes: Keyframe[] =
               kind === "media"
                 ? [
@@ -215,11 +257,7 @@ export function PortfolioMotion() {
                 },
               );
 
-              animations.set(element, animation);
-              const releaseAnimation = () => {
-                animations.delete(element);
-                observer?.unobserve(element);
-              };
+              animations.set(element, [animation]);
               animation.onfinish = releaseAnimation;
               animation.oncancel = releaseAnimation;
             } catch {

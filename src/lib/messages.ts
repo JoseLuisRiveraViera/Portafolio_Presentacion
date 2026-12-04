@@ -20,7 +20,7 @@ const es = {
       { label: "Formación", value: "Ing. en Desarrollo y Gestión de Software" },
     ],
   },
-  projects: { eyebrow: "Trabajo", heading: "Proyectos seleccionados", intro: "Productos, colaboración y código.", selection: "Una selección de mi trabajo.", explore: "Explorar", gallery: "Explorar proyecto", galleryVideo: "Ver galería y video", visit: "Visitar sitio", site: "Ver sitio de", view: "Ver", stack: "Tecnologías del proyecto" },
+  projects: { eyebrow: "Trabajo", heading: "Proyectos seleccionados", intro: "Productos, colaboración y código.", selection: "Una selección de mi trabajo.", explore: "Explorar", gallery: "Explorar proyecto", galleryVideo: "Ver galería y video", visit: "Visitar sitio", site: "Ver sitio de", view: "Ver", stack: "Tecnologías del proyecto", views: "vistas" },
   about: {
     eyebrow: "Perfil", backgroundEyebrow: "Trayectoria",
     heading: "La curiosidad, como punto de partida",
@@ -72,12 +72,25 @@ const es = {
     sent: "¡Mensaje enviado! Gracias por escribirme.", successTitle: "¡Mensaje enviado con éxito!", successDescription: "Gracias por contactarme. Te responderé lo antes posible.",
     sendError: "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme por LinkedIn.", errorTitle: "No se pudo enviar", errorDescription: "Inténtalo de nuevo o contáctame por LinkedIn.",
     networkError: "No se pudo conectar. Revisa tu conexión e inténtalo de nuevo.", networkTitle: "Error de conexión", networkDescription: "No se pudo conectar con el servidor.",
+    invalid: "Revisa los campos marcados.", another: "Enviar otro mensaje",
+    errors: {
+      name: "Escribe tu nombre.",
+      emailRequired: "Escribe tu correo electrónico.",
+      emailInvalid: "Revisa el correo; debe verse como ejemplo@correo.com.",
+      message: "Cuéntame un poco más: al menos 10 caracteres.",
+    },
   },
   gallery: {
     open: "Ver galería", about: "Sobre el proyecto", content: "Contenido del proyecto", images: "Imágenes", filters: "Filtrar imágenes por vista", all: "Todas", region: "Imágenes de", keyboard: "Usa las flechas izquierda y derecha o desliza para navegar.", screen: "Vista",
     zoom: "Ampliar", zoomImage: "Ampliar imagen", previous: "Imagen anterior", next: "Imagen siguiente", select: "Seleccionar imagen", view: "Ver", empty: "Todavía no hay imágenes para este proyecto.", historical: "Presentaciones visuales y una captura histórica del proyecto.", videoTitle: "Video de presentación de", youtube: "Ver en YouTube", notifications: "Notificaciones",
   },
   footer: "Desarrollo de software, con propósito.",
+  notFound: {
+    title: "Esta página no existe.",
+    description: "Puede que el enlace haya cambiado o que la dirección tenga un error. El portafolio sigue aquí.",
+    home: "Volver al inicio",
+    projects: "Ver proyectos",
+  },
 };
 
 export type Messages = typeof es;
@@ -102,7 +115,7 @@ const en: Messages = {
       { label: "Education", value: "Engineering in Software Development and Management" },
     ],
   },
-  projects: { eyebrow: "Work", heading: "Selected projects", intro: "Products, collaboration and code.", selection: "A selection of my work.", explore: "Explore", gallery: "Explore project", galleryVideo: "View gallery and video", visit: "Visit website", site: "Visit website for", view: "View", stack: "Project technologies" },
+  projects: { eyebrow: "Work", heading: "Selected projects", intro: "Products, collaboration and code.", selection: "A selection of my work.", explore: "Explore", gallery: "Explore project", galleryVideo: "View gallery and video", visit: "Visit website", site: "Visit website for", view: "View", stack: "Project technologies", views: "views" },
   about: {
     eyebrow: "Profile", backgroundEyebrow: "Background",
     heading: "It starts with curiosity",
@@ -154,12 +167,25 @@ const en: Messages = {
     sent: "Message sent! Thanks for reaching out.", successTitle: "Message sent successfully!", successDescription: "Thanks for getting in touch. I'll reply as soon as possible.",
     sendError: "Your message couldn't be sent. Please try again or contact me on LinkedIn.", errorTitle: "Message couldn't be sent", errorDescription: "Please try again or contact me on LinkedIn.",
     networkError: "Couldn't connect. Check your connection and try again.", networkTitle: "Connection error", networkDescription: "Couldn't connect to the server.",
+    invalid: "Please review the highlighted fields.", another: "Send another message",
+    errors: {
+      name: "Please enter your name.",
+      emailRequired: "Please enter your email address.",
+      emailInvalid: "Check the email; it should look like you@example.com.",
+      message: "Tell me a bit more: at least 10 characters.",
+    },
   },
   gallery: {
     open: "View gallery", about: "About the project", content: "Project content", images: "Images", filters: "Filter images by view", all: "All", region: "Images of", keyboard: "Use the left and right arrow keys or swipe to browse.", screen: "View",
     zoom: "Enlarge", zoomImage: "Enlarge image", previous: "Previous image", next: "Next image", select: "Select an image", view: "View", empty: "There are no images for this project yet.", historical: "Visual presentations and a historical screenshot of the project.", videoTitle: "Presentation video for", youtube: "Watch on YouTube", notifications: "Notifications",
   },
   footer: "Software development, with purpose.",
+  notFound: {
+    title: "This page doesn't exist.",
+    description: "The link may have changed or the address may contain a typo. The portfolio is still here.",
+    home: "Back to home",
+    projects: "View projects",
+  },
 };
 
 export const messages: Record<Locale, Messages> = { es, en };
