@@ -6,15 +6,23 @@ const es = {
     description: "José Luis Rivera Viera. Desarrollo de software multiplataforma, aplicaciones web y proyectos con propósito. Explora mi trabajo, experiencia y formación.",
   },
   common: { newTab: "abre en una nueva pestaña", close: "Cerrar", image: "imagen", video: "Video" },
-  navigation: { skip: "Saltar al contenido", home: "JLRV.dev, inicio", label: "Navegación principal", projects: "Proyectos", about: "Sobre mí", contact: "Hablemos" },
+  navigation: { skip: "Saltar al contenido", home: "JLRV.dev, inicio", label: "Navegación principal", projects: "Proyectos", about: "Sobre mí", contact: "Hablemos", top: "Volver arriba" },
   preferences: { label: "Preferencias de visualización", language: "Idioma", light: "Activar modo claro", dark: "Activar modo oscuro", updating: "Cambiando idioma…" },
   hero: {
     role: "Desarrollo software, de la idea a la experiencia.",
     description: "Soy desarrollador de software multiplataforma. Construyo aplicaciones web, conecto APIs y doy forma a productos que resuelven problemas reales.",
     projects: "Ver proyectos", connect: "Conectemos", availability: "Disponible para proyectos", portraitCaption: "Ideas que se convierten en código.", github: "GitHub de José Luis",
+    factsLabel: "En resumen",
+    facts: [
+      { label: "Enfoque", value: "Web full-stack y apps multiplataforma" },
+      { label: "Stack principal", value: "Next.js · React · Node.js · Flutter" },
+      { label: "Reconocimientos", value: "Pase nacional en ExpoCiencias 2026 · Mención en Hackbox" },
+      { label: "Formación", value: "Ing. en Desarrollo y Gestión de Software" },
+    ],
   },
-  projects: { heading: "Proyectos seleccionados", intro: "Productos, colaboración y código.", selection: "Una selección de mi trabajo.", explore: "Explorar", gallery: "Explorar proyecto", galleryVideo: "Ver galería y video", visit: "Visitar sitio", site: "Ver sitio de", view: "Ver" },
+  projects: { eyebrow: "Trabajo", heading: "Proyectos seleccionados", intro: "Productos, colaboración y código.", selection: "Una selección de mi trabajo.", explore: "Explorar", gallery: "Explorar proyecto", galleryVideo: "Ver galería y video", visit: "Visitar sitio", site: "Ver sitio de", view: "Ver", stack: "Tecnologías del proyecto" },
   about: {
+    eyebrow: "Perfil", backgroundEyebrow: "Trayectoria",
     heading: "La curiosidad, como punto de partida",
     paragraphs: [
       "Me gusta entender qué hay detrás de las cosas: qué las hace funcionar y cómo podrían funcionar mejor. Esa curiosidad me acercó al software y se convirtió en una manera de transformar preguntas en soluciones.",
@@ -58,7 +66,7 @@ const es = {
       { title: "TSU en Desarrollo de Software Multiplataforma", school: "Universidad Tecnológica de la Costa", date: "2023 — 2025", description: "Formación técnica en desarrollo de software multiplataforma, aplicada a proyectos web, bases de datos e integración de APIs." },
     ],
   },
-  contact: { question: "¿Tienes una idea?", heading: "Hablemos.", intro: "Cuéntame sobre tu proyecto.", description: "Me gustaría conocerlo y darle forma contigo.", linkedin: "También me encuentras en LinkedIn" },
+  contact: { eyebrow: "Contacto", question: "¿Tienes una idea?", heading: "Hablemos.", intro: "Cuéntame sobre tu proyecto.", description: "Me gustaría conocerlo y darle forma contigo.", channels: "También me encuentras en" },
   form: {
     label: "Enviar un mensaje a José Luis", name: "Nombre", namePlaceholder: "Tu nombre completo", email: "Correo electrónico", emailPlaceholder: "ejemplo@correo.com", message: "Mensaje", messagePlaceholder: "Escribe tu mensaje aquí…", submit: "Enviar mensaje", sending: "Enviando tu mensaje…",
     sent: "¡Mensaje enviado! Gracias por escribirme.", successTitle: "¡Mensaje enviado con éxito!", successDescription: "Gracias por contactarme. Te responderé lo antes posible.",
@@ -66,7 +74,7 @@ const es = {
     networkError: "No se pudo conectar. Revisa tu conexión e inténtalo de nuevo.", networkTitle: "Error de conexión", networkDescription: "No se pudo conectar con el servidor.",
   },
   gallery: {
-    open: "Ver galería", about: "Sobre el proyecto", content: "Contenido del proyecto", images: "Imágenes", filters: "Filtrar imágenes por vista", all: "Todas", region: "Imágenes de", keyboard: "Usa las flechas izquierda y derecha para navegar.",
+    open: "Ver galería", about: "Sobre el proyecto", content: "Contenido del proyecto", images: "Imágenes", filters: "Filtrar imágenes por vista", all: "Todas", region: "Imágenes de", keyboard: "Usa las flechas izquierda y derecha o desliza para navegar.", screen: "Vista",
     zoom: "Ampliar", zoomImage: "Ampliar imagen", previous: "Imagen anterior", next: "Imagen siguiente", select: "Seleccionar imagen", view: "Ver", empty: "Todavía no hay imágenes para este proyecto.", historical: "Presentaciones visuales y una captura histórica del proyecto.", videoTitle: "Video de presentación de", youtube: "Ver en YouTube", notifications: "Notificaciones",
   },
   footer: "Desarrollo de software, con propósito.",
@@ -80,15 +88,23 @@ const en: Messages = {
     description: "José Luis Rivera Viera. Multiplatform software development, web applications and purposeful projects. Explore my work, experience and education.",
   },
   common: { newTab: "opens in a new tab", close: "Close", image: "image", video: "Video" },
-  navigation: { skip: "Skip to content", home: "JLRV.dev, home", label: "Main navigation", projects: "Projects", about: "About me", contact: "Let's talk" },
+  navigation: { skip: "Skip to content", home: "JLRV.dev, home", label: "Main navigation", projects: "Projects", about: "About me", contact: "Let's talk", top: "Back to top" },
   preferences: { label: "Display preferences", language: "Language", light: "Switch to light mode", dark: "Switch to dark mode", updating: "Changing language…" },
   hero: {
     role: "Building software, from idea to experience.",
     description: "I'm a multiplatform software developer. I build web applications, connect APIs and shape products that solve real problems.",
     projects: "View projects", connect: "Let's connect", availability: "Available for projects", portraitCaption: "Ideas brought to life through code.", github: "José Luis on GitHub",
+    factsLabel: "At a glance",
+    facts: [
+      { label: "Focus", value: "Full-stack web and multiplatform apps" },
+      { label: "Core stack", value: "Next.js · React · Node.js · Flutter" },
+      { label: "Recognition", value: "National qualifier at ExpoCiencias 2026 · Hackbox honorable mention" },
+      { label: "Education", value: "Engineering in Software Development and Management" },
+    ],
   },
-  projects: { heading: "Selected projects", intro: "Products, collaboration and code.", selection: "A selection of my work.", explore: "Explore", gallery: "Explore project", galleryVideo: "View gallery and video", visit: "Visit website", site: "Visit website for", view: "View" },
+  projects: { eyebrow: "Work", heading: "Selected projects", intro: "Products, collaboration and code.", selection: "A selection of my work.", explore: "Explore", gallery: "Explore project", galleryVideo: "View gallery and video", visit: "Visit website", site: "Visit website for", view: "View", stack: "Project technologies" },
   about: {
+    eyebrow: "Profile", backgroundEyebrow: "Background",
     heading: "It starts with curiosity",
     paragraphs: [
       "I like understanding what makes things work and how they could work better. That curiosity drew me to software and became a way to turn questions into solutions.",
@@ -132,7 +148,7 @@ const en: Messages = {
       { title: "Higher University Technician in Multiplatform Software Development", school: "Universidad Tecnológica de la Costa", date: "2023 — 2025", description: "Technical education in multiplatform software development, applied to web projects, databases and API integration." },
     ],
   },
-  contact: { question: "Have an idea?", heading: "Let's talk.", intro: "Tell me about your project.", description: "I'd love to learn about it and help bring it to life.", linkedin: "You can also find me on LinkedIn" },
+  contact: { eyebrow: "Contact", question: "Have an idea?", heading: "Let's talk.", intro: "Tell me about your project.", description: "I'd love to learn about it and help bring it to life.", channels: "You can also find me on" },
   form: {
     label: "Send José Luis a message", name: "Name", namePlaceholder: "Your full name", email: "Email address", emailPlaceholder: "you@example.com", message: "Message", messagePlaceholder: "Write your message here…", submit: "Send message", sending: "Sending your message…",
     sent: "Message sent! Thanks for reaching out.", successTitle: "Message sent successfully!", successDescription: "Thanks for getting in touch. I'll reply as soon as possible.",
@@ -140,7 +156,7 @@ const en: Messages = {
     networkError: "Couldn't connect. Check your connection and try again.", networkTitle: "Connection error", networkDescription: "Couldn't connect to the server.",
   },
   gallery: {
-    open: "View gallery", about: "About the project", content: "Project content", images: "Images", filters: "Filter images by view", all: "All", region: "Images of", keyboard: "Use the left and right arrow keys to browse.",
+    open: "View gallery", about: "About the project", content: "Project content", images: "Images", filters: "Filter images by view", all: "All", region: "Images of", keyboard: "Use the left and right arrow keys or swipe to browse.", screen: "View",
     zoom: "Enlarge", zoomImage: "Enlarge image", previous: "Previous image", next: "Next image", select: "Select an image", view: "View", empty: "There are no images for this project yet.", historical: "Visual presentations and a historical screenshot of the project.", videoTitle: "Presentation video for", youtube: "Watch on YouTube", notifications: "Notifications",
   },
   footer: "Software development, with purpose.",

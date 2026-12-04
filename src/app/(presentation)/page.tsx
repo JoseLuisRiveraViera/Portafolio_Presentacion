@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Focus, Github, Lightbulb, Linkedin, TrendingUp, UsersRound } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, BriefcaseBusiness, Focus, Github, GraduationCap, Lightbulb, Linkedin, TrendingUp, UsersRound } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { ProjectEntry } from "@/components/project-entry";
 import { socialLinks } from "@/lib/portfolio";
@@ -10,6 +10,11 @@ import { messages } from "@/lib/messages";
 
 const technologies = ["TypeScript", "JavaScript", "React", "Next.js", "Flutter", "Dart", "Node.js", "Express", "PHP", "Laravel", "PostgreSQL", "MySQL", "Git"];
 const approachIcons = [Lightbulb, TrendingUp, UsersRound, Focus];
+const displayUrl = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+function SectionEyebrow({ index, label }: { index: string; label: string }) {
+  return <p className="section-eyebrow"><span aria-hidden="true">{index}</span>{label}</p>;
+}
 
 export default async function PortfolioPage() {
   const locale = await getLocale();
@@ -20,33 +25,46 @@ export default async function PortfolioPage() {
     <>
       <section className="page-width hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <h1 id="hero-title">José Luis{" "}<span>Rivera Viera.</span></h1>
+          <p className="availability"><span aria-hidden="true" />{t.hero.availability}</p>
+          <h1 id="hero-title">
+            <span className="hero-line"><span>José Luis</span></span>{" "}
+            <span className="hero-line hero-line--signature"><span>Rivera Viera.</span></span>
+          </h1>
           <p className="hero-role">{t.hero.role}</p>
           <p className="hero-description">{t.hero.description}</p>
           <div className="hero-actions">
-            <Link href="#projects" className="primary-link">{t.hero.projects} <ArrowDownRight size={19} aria-hidden="true" /></Link>
-            <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="text-link neutral-link">{t.hero.connect} <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <Link href="#projects" className="primary-link">{t.hero.projects} <ArrowDownRight size={18} aria-hidden="true" /></Link>
+            <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="secondary-link"><Linkedin size={17} aria-hidden="true" /> {t.hero.connect} <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
-          <p className="availability"><span aria-hidden="true" />{t.hero.availability}</p>
         </div>
         <figure className="hero-person">
-          <div className="hero-portrait">
-            <Image src="/imagenes/yo.jpg" alt="José Luis Rivera Viera" fill unoptimized priority sizes="(max-width: 760px) 240px, 340px" className="object-cover" />
+          <div className="hero-portrait-frame">
+            <div className="hero-portrait">
+              <Image src="/imagenes/yo.jpg" alt="José Luis Rivera Viera" fill unoptimized priority sizes="(max-width: 760px) 240px, 360px" className="object-cover" />
+            </div>
           </div>
           <figcaption className="hero-location">
             <span>{t.hero.portraitCaption}</span>
             <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label={t.hero.github}><Github size={18} aria-hidden="true" /></a>
           </figcaption>
         </figure>
+        <dl className="hero-facts" aria-label={t.hero.factsLabel}>
+          {t.hero.facts.map((fact, index) => (
+            <div key={fact.label} data-reveal="copy" data-reveal-delay={index * 45}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
+          ))}
+        </dl>
       </section>
 
       <section id="projects" className="page-width projects-section" aria-labelledby="projects-title">
         <div className="section-heading" data-reveal="copy">
-          <h2 id="projects-title">{t.projects.heading}<span>.</span></h2>
+          <div>
+            <SectionEyebrow index="01" label={t.projects.eyebrow} />
+            <h2 id="projects-title">{t.projects.heading}<span>.</span></h2>
+          </div>
           <p>{t.projects.intro} <br />{t.projects.selection}</p>
         </div>
         <div className="projects-grid">
-          {projects.map((project) => <ProjectEntry key={project.title} project={project} locale={locale} />)}
+          {projects.map((project, index) => <ProjectEntry key={project.title} project={project} locale={locale} index={index} />)}
           {/* Para imagenes
             {/* --- NUEVO PROYECTO 4 (CON MODAL) --- 
             <Card className="flex flex-col overflow-hidden hover:shadow-lg transition-shadow">
@@ -125,49 +143,66 @@ export default async function PortfolioPage() {
         <div className="page-width about-content">
           <div className="about-layout">
             <div className="about-copy" data-reveal="copy">
+              <SectionEyebrow index="02" label={t.about.eyebrow} />
               <h2 id="about-title">{t.about.heading}<span>.</span></h2>
               {t.about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               <div className="about-socials">
-                <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="text-link neutral-link"><Linkedin size={18} aria-hidden="true" /> LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></a>
-                <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className="text-link neutral-link"><Github size={18} aria-hidden="true" /> GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
+                <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="secondary-link secondary-link--compact"><Linkedin size={17} aria-hidden="true" /> LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></a>
+                <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className="secondary-link secondary-link--compact"><Github size={17} aria-hidden="true" /> GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
               </div>
             </div>
-            <div className="about-practice" data-reveal="copy">
+            <div className="about-practice">
               <ul className="approach-list" aria-label={t.about.strengthsLabel}>
                 {t.about.strengths.map((strength, index) => {
                   const Icon = approachIcons[index];
-                  return <li key={strength.title}><Icon size={20} aria-hidden="true" /><div><h3>{strength.title}</h3><p>{strength.description}</p></div></li>;
+                  return (
+                    <li key={strength.title} data-reveal="copy" data-reveal-delay={index * 45}>
+                      <span className="approach-icon"><Icon size={19} aria-hidden="true" /></span>
+                      <div><h3>{strength.title}</h3><p>{strength.description}</p></div>
+                    </li>
+                  );
                 })}
               </ul>
-              <h3 className="technology-heading">{t.about.technologies}</h3>
-              <ul className="technology-list">{technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+              <div className="technology-block" data-reveal="copy">
+                <h3 className="technology-heading">{t.about.technologies}</h3>
+                <ul className="technology-list">{technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+              </div>
             </div>
           </div>
 
           <section className="experience-education" aria-labelledby="background-title">
-            <h3 id="background-title">{t.about.background}<span>.</span></h3>
+            <div className="section-heading" data-reveal="copy">
+              <div>
+                <SectionEyebrow index="03" label={t.about.backgroundEyebrow} />
+                <h3 id="background-title">{t.about.background}<span>.</span></h3>
+              </div>
+            </div>
             <div className="background-columns">
               <div className="experience-list">
-                <h4 className="background-column-title">{t.about.experience}</h4>
-                {t.about.jobs.map((job) => (
-                  <article className="experience-item" key={job.title}>
-                    <p className="experience-date">{job.date}</p>
-                    <h5>{job.title}</h5>
-                    <p className="experience-role">{job.role}</p>
-                    <ul className="experience-points">{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
-                  </article>
-                ))}
+                <h4 className="background-column-title"><BriefcaseBusiness size={17} aria-hidden="true" />{t.about.experience}</h4>
+                <div className="timeline">
+                  {t.about.jobs.map((job) => (
+                    <article className="experience-item" key={job.title} data-reveal="copy">
+                      <p className="experience-date">{job.date}</p>
+                      <h5>{job.title}</h5>
+                      <p className="experience-role">{job.role}</p>
+                      <ul className="experience-points">{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                    </article>
+                  ))}
+                </div>
               </div>
               <div className="education-list">
-                <h4 className="background-column-title">{t.about.education}</h4>
-                {t.about.studies.map((study) => (
-                  <article className="education-item" key={study.title}>
-                    <p className="experience-date">{study.date}</p>
-                    <h5>{study.title}</h5>
-                    <p className="education-school">{study.school}</p>
-                    <p className="education-description">{study.description}</p>
-                  </article>
-                ))}
+                <h4 className="background-column-title"><GraduationCap size={18} aria-hidden="true" />{t.about.education}</h4>
+                <div className="timeline">
+                  {t.about.studies.map((study) => (
+                    <article className="education-item" key={study.title} data-reveal="copy">
+                      <p className="experience-date">{study.date}</p>
+                      <h5>{study.title}</h5>
+                      <p className="education-school">{study.school}</p>
+                      <p className="education-description">{study.description}</p>
+                    </article>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
@@ -176,12 +211,31 @@ export default async function PortfolioPage() {
 
       <section id="contact" className="contact-section" aria-labelledby="contact-title">
         <div className="page-width contact-layout">
-          <div className="contact-copy">
+          <div className="contact-copy" data-reveal="copy">
+            <SectionEyebrow index="04" label={t.contact.eyebrow} />
             <h2 id="contact-title">{t.contact.question}<br /><span>{t.contact.heading}</span></h2>
-            <p>{t.contact.intro}<br />{t.contact.description}</p>
-            <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="contact-social">{t.contact.linkedin} <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <p className="contact-intro">{t.contact.intro}<br />{t.contact.description}</p>
+            <p className="contact-channels-label">{t.contact.channels}</p>
+            <ul className="contact-channels">
+              <li>
+                <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="contact-channel" aria-label={`LinkedIn (${t.common.newTab})`}>
+                  <span className="contact-channel-icon"><Linkedin size={18} aria-hidden="true" /></span>
+                  <span className="contact-channel-text"><strong>LinkedIn</strong><span>{displayUrl(socialLinks.linkedin)}</span></span>
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className="contact-channel" aria-label={`GitHub (${t.common.newTab})`}>
+                  <span className="contact-channel-icon"><Github size={18} aria-hidden="true" /></span>
+                  <span className="contact-channel-text"><strong>GitHub</strong><span>{displayUrl(socialLinks.github)}</span></span>
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
           </div>
-          <ContactForm />
+          <div className="contact-card">
+            <ContactForm />
+          </div>
         </div>
       </section>
     </>

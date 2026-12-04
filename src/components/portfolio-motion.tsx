@@ -27,8 +27,26 @@ export function PortfolioMotion() {
     ).filter((element) => !element.closest(interactiveSelector));
     const revealed = new Set<Element>();
     const animations = new Map<Element, Animation>();
+    const navLinks = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>('.main-nav a[href^="#"]'),
+    );
+    const sections = navLinks
+      .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+      .filter((section): section is HTMLElement => section !== null);
+    const finePointer =
+      typeof window.matchMedia === "function"
+        ? window.matchMedia("(hover: hover) and (pointer: fine)")
+        : null;
+    const covers = Array.from(
+      document.querySelectorAll<HTMLElement>(".project-image"),
+    );
+    const tiltProperties = ["--pointer-x", "--pointer-y", "--tilt-x", "--tilt-y"];
+    let activeSection: string | null = null;
+    let scrolled: boolean | null = null;
     let observer: IntersectionObserver | null = null;
     let frame: number | null = null;
+    let tiltFrame: number | null = null;
+    let pendingTilt: { element: HTMLElement; x: number; y: number } | null = null;
     let disposed = false;
 
     const canAnimate = () =>
@@ -41,6 +59,33 @@ export function PortfolioMotion() {
       animations.clear();
     };
 
+    // Marks the navigation link of the section crossing the upper part of the viewport.
+    const updateActiveSection = (distance: number) => {
+      if (sections.length === 0) return;
+
+      const marker = window.innerHeight * 0.4;
+      let current: HTMLElement | undefined;
+      if (distance > 0 && window.scrollY >= distance - 2) {
+        current = sections[sections.length - 1];
+      } else {
+        current = sections.find((section) => {
+          const { top, bottom } = section.getBoundingClientRect();
+          return top <= marker && bottom > marker;
+        });
+      }
+
+      const next = current?.id ?? null;
+      if (next === activeSection) return;
+      activeSection = next;
+      navLinks.forEach((link) => {
+        if (next !== null && link.hash === `#${next}`) {
+          link.setAttribute("aria-current", "true");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
     const updateProgress = () => {
       frame = null;
       if (disposed || document.visibilityState === "hidden") return;
@@ -49,6 +94,47 @@ export function PortfolioMotion() {
       const progress =
         distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
       root.style.setProperty("--reading-progress", String(progress));
+      updateActiveSection(distance);
+
+      const isScrolled = window.scrollY > 8;
+      if (isScrolled !== scrolled) {
+        scrolled = isScrolled;
+        root.toggleAttribute("data-scrolled", isScrolled);
+      }
+    };
+
+    // Project covers lean towards the pointer and catch a soft highlight.
+    const applyTilt = () => {
+      tiltFrame = null;
+      if (!pendingTilt) return;
+      const { element, x, y } = pendingTilt;
+      pendingTilt = null;
+      element.style.setProperty("--pointer-x", `${(x * 100).toFixed(1)}%`);
+      element.style.setProperty("--pointer-y", `${(y * 100).toFixed(1)}%`);
+      element.style.setProperty("--tilt-x", `${((0.5 - y) * 5).toFixed(2)}deg`);
+      element.style.setProperty("--tilt-y", `${((x - 0.5) * 7).toFixed(2)}deg`);
+    };
+
+    const handleCoverMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || !finePointer?.matches || !canAnimate()) return;
+      const element = event.currentTarget as HTMLElement;
+      const rect = element.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      pendingTilt = {
+        element,
+        x: Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width)),
+        y: Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height)),
+      };
+      if (tiltFrame === null) tiltFrame = window.requestAnimationFrame(applyTilt);
+    };
+
+    const resetCover = (element: HTMLElement) => {
+      if (pendingTilt?.element === element) pendingTilt = null;
+      tiltProperties.forEach((property) => element.style.removeProperty(property));
+    };
+
+    const handleCoverLeave = (event: PointerEvent) => {
+      resetCover(event.currentTarget as HTMLElement);
     };
 
     const requestProgress = () => {
@@ -97,25 +183,25 @@ export function PortfolioMotion() {
               kind === "media"
                 ? [
                     {
-                      opacity: 0.8,
-                      transform: "translateY(4px)",
-                      clipPath: "inset(0 0 10% 0)",
+                      opacity: 0.35,
+                      transform: "translateY(28px) scale(0.985)",
+                      clipPath: "inset(10% 0 0 0 round 18px)",
                     },
                     {
                       opacity: 1,
-                      transform: "translateY(0)",
-                      clipPath: "inset(0 0 0% 0)",
+                      transform: "translateY(0) scale(1)",
+                      clipPath: "inset(0% 0 0 0 round 18px)",
                     },
                   ]
                 : [
                     {
-                      opacity: kind === "copy" ? 0.76 : 0.82,
+                      opacity: kind === "copy" ? 0.2 : 0.4,
                       transform:
-                        kind === "copy" ? "translateY(6px)" : "translateY(8px)",
+                        kind === "copy" ? "translateY(18px)" : "translateY(12px)",
                     },
                     { opacity: 1, transform: "translateY(0)" },
                   ];
-            const duration = kind === "media" ? 620 : kind === "copy" ? 460 : 500;
+            const duration = kind === "media" ? 900 : kind === "copy" ? 720 : 600;
 
             // Base CSS stays visible; only this temporary effect changes it.
             try {
@@ -151,7 +237,10 @@ export function PortfolioMotion() {
     };
 
     const handleMotionChange = () => {
-      if (!canAnimate()) cancelAnimations();
+      if (!canAnimate()) {
+        cancelAnimations();
+        covers.forEach(resetCover);
+      }
       observeTargets();
     };
 
@@ -168,6 +257,10 @@ export function PortfolioMotion() {
     window.addEventListener("scroll", requestProgress, { passive: true });
     window.addEventListener("resize", requestProgress, { passive: true });
     document.addEventListener("visibilitychange", handleVisibilityChange);
+    covers.forEach((cover) => {
+      cover.addEventListener("pointermove", handleCoverMove);
+      cover.addEventListener("pointerleave", handleCoverLeave);
+    });
 
     if (typeof preference?.addEventListener === "function") {
       preference.addEventListener("change", handleMotionChange);
@@ -183,9 +276,15 @@ export function PortfolioMotion() {
       observer?.disconnect();
       cancelAnimations();
       if (frame !== null) window.cancelAnimationFrame(frame);
+      if (tiltFrame !== null) window.cancelAnimationFrame(tiltFrame);
       window.removeEventListener("scroll", requestProgress);
       window.removeEventListener("resize", requestProgress);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
+      covers.forEach((cover) => {
+        cover.removeEventListener("pointermove", handleCoverMove);
+        cover.removeEventListener("pointerleave", handleCoverLeave);
+        resetCover(cover);
+      });
 
       if (typeof preference?.removeEventListener === "function") {
         preference.removeEventListener("change", handleMotionChange);
@@ -194,6 +293,8 @@ export function PortfolioMotion() {
       }
 
       root.style.removeProperty("--reading-progress");
+      root.removeAttribute("data-scrolled");
+      navLinks.forEach((link) => link.removeAttribute("aria-current"));
     };
   }, []);
 

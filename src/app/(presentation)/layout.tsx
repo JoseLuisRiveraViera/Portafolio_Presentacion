@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Github, Linkedin } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
 import { socialLinks } from "@/lib/portfolio";
 import { PortfolioMotion } from "@/components/portfolio-motion";
@@ -27,11 +27,17 @@ export default async function PresentationLayout({ children }: { children: React
       <main id="main">{children}</main>
       <footer className="site-footer">
         <div className="page-width footer-inner">
-          <p>© {new Date().getFullYear()} José Luis Rivera Viera</p>
-          <span className="footer-note">{t.footer}</span>
-          <div className="social-links">
-            <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label={`GitHub (${t.common.newTab})`}><Github size={19} aria-hidden="true" /></a>
-            <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`LinkedIn (${t.common.newTab})`}><Linkedin size={19} aria-hidden="true" /></a>
+          <div className="footer-brand">
+            <Link href="/" className="wordmark" aria-label={t.navigation.home}>JLRV<span>.dev</span></Link>
+            <span className="footer-note">{t.footer}</span>
+          </div>
+          <p className="footer-copy">© {new Date().getFullYear()} José Luis Rivera Viera</p>
+          <div className="footer-actions">
+            <div className="social-links">
+              <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" aria-label={`GitHub (${t.common.newTab})`}><Github size={18} aria-hidden="true" /></a>
+              <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`LinkedIn (${t.common.newTab})`}><Linkedin size={18} aria-hidden="true" /></a>
+            </div>
+            <a href="#main" className="back-to-top">{t.navigation.top} <ArrowUp size={15} aria-hidden="true" /></a>
           </div>
         </div>
       </footer>

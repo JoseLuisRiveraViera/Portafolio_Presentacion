@@ -28,7 +28,7 @@ function ProjectCover({ project }: { project: PortfolioProject }) {
   );
 }
 
-export function ProjectEntry({ project, locale }: { project: PortfolioProject; locale: Locale }) {
+export function ProjectEntry({ project, locale, index }: { project: PortfolioProject; locale: Locale; index: number }) {
   const t = messages[locale];
   const gallery = project.images?.length ? {
     title: project.title,
@@ -37,11 +37,18 @@ export function ProjectEntry({ project, locale }: { project: PortfolioProject; l
     videoId: project.videoId,
     sourceNote: project.sourceNote,
     theme: project.title.toLowerCase(),
+    category: project.category,
+    index,
+    stack: project.stack,
+    recognition: project.recognition,
+    href: project.href,
   } : null;
+  // The second column enters slightly after the first one.
+  const revealDelay = index % 2 ? 90 : 0;
 
   return (
     <article className="project">
-      <div className="project-media" data-reveal="media">
+      <div className="project-media" data-reveal="media" data-reveal-delay={revealDelay}>
         {gallery ? (
           <ProjectModal {...gallery} triggerLabel={`${t.projects.explore} ${project.title}`} triggerClassName="project-image">
             <ProjectCover project={project} />
@@ -52,10 +59,15 @@ export function ProjectEntry({ project, locale }: { project: PortfolioProject; l
           </a>
         )}
       </div>
-      <div className="project-title-row"><h3>{project.title}</h3><span className="project-category">{project.category}</span></div>
-      <p className="project-description">{project.description}</p>
-      {project.recognition && <p className="project-recognition"><Award size={16} aria-hidden="true" />{project.recognition}</p>}
-      {project.stack && <p className="project-stack">{project.stack.join(" · ")}</p>}
+      <div className="project-body" data-reveal="copy" data-reveal-delay={revealDelay + 50}>
+        <hgroup className="project-heading">
+          <h3>{project.title}</h3>
+          <p className="project-meta"><span className="project-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span className="project-category">{project.category}</span></p>
+        </hgroup>
+        <p className="project-description">{project.description}</p>
+        {project.recognition && <p className="project-recognition"><Award size={15} aria-hidden="true" />{project.recognition}</p>}
+        {project.stack && <ul className="project-stack" aria-label={t.projects.stack}>{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>}
+      </div>
       <div className="project-actions">
         {gallery && <ProjectModal {...gallery} triggerLabel={project.videoId ? t.projects.galleryVideo : t.projects.gallery} />}
         {project.href && <a href={project.href} target="_blank" rel="noopener noreferrer" className={`text-link ${gallery ? "neutral-link" : ""}`} aria-label={`${t.projects.site} ${project.title} (${t.common.newTab})`}>{t.projects.visit} <ArrowUpRight size={17} aria-hidden="true" /></a>}
