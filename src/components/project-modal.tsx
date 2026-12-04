@@ -235,7 +235,7 @@ export function ProjectModal({ title, description, images, videoId, triggerLabel
                           </div>
                         )}
                         <div className="viewer-screen">
-                          <Image src={image.src} alt={offset === 0 ? image.alt : ""} fill unoptimized draggable={false} loading={distance <= 2 ? "eager" : "lazy"} sizes={format === "portrait" ? "320px" : "(max-width: 900px) 90vw, 760px"} className="object-contain" />
+                          <Image src={image.src} alt={offset === 0 ? image.alt : ""} fill quality={85} draggable={false} loading={distance <= 2 ? "eager" : "lazy"} sizes={format === "portrait" ? "(max-width: 760px) 160px, 320px" : "(max-width: 760px) 92vw, (max-width: 899px) 80vw, 760px"} className="object-contain" />
                         </div>
                       </div>
                     </div>
@@ -262,7 +262,7 @@ export function ProjectModal({ title, description, images, videoId, triggerLabel
                         aria-pressed={thumbIndex === currentIndex}
                         onClick={() => setActiveIndex(thumbIndex)}
                       >
-                        <Image src={image.src} alt="" fill unoptimized draggable={false} sizes="64px" className="object-contain" />
+                        <Image src={image.src} alt="" fill draggable={false} sizes="64px" className="object-contain" />
                       </button>
                     ))}
                   </div>

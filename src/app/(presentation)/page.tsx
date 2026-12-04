@@ -8,6 +8,9 @@ import { socialLinks } from "@/lib/portfolio";
 import { getProjects } from "@/lib/portfolio-content";
 import { getLocale } from "@/lib/server-locale";
 import { messages } from "@/lib/messages";
+import { authorName, siteUrl } from "@/lib/site";
+// A static import gives the portrait a content hash (replacing the file refreshes every cache) and a blur placeholder.
+import portrait from "../../../public/imagenes/yo.jpg";
 
 const technologies = ["TypeScript", "JavaScript", "React", "Next.js", "Flutter", "Dart", "Node.js", "Express", "PHP", "Laravel", "PostgreSQL", "MySQL", "Git"];
 const approachIcons = [Lightbulb, TrendingUp, UsersRound, Focus];
@@ -23,9 +26,29 @@ export default async function PortfolioPage() {
   const locale = await getLocale();
   const t = messages[locale];
   const projects = getProjects(locale);
+  // Structured data for search engines: public profile only (no contact details or location).
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: `${siteUrl}/`, name: "JLRV.dev", inLanguage: locale, publisher: { "@id": `${siteUrl}/#person` } },
+      {
+        "@type": "Person",
+        "@id": `${siteUrl}/#person`,
+        name: authorName,
+        url: `${siteUrl}/`,
+        image: `${siteUrl}/imagenes/yo.jpg`,
+        jobTitle: t.metadata.jobTitle,
+        description: t.hero.description,
+        sameAs: [socialLinks.linkedin, socialLinks.github],
+        alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad Tecnológica de la Costa" },
+        knowsAbout: technologies,
+      },
+    ],
+  };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <section className="page-width hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="availability"><span aria-hidden="true" />{t.hero.availability}</p>
@@ -43,7 +66,7 @@ export default async function PortfolioPage() {
         <figure className="hero-person">
           <div className="hero-portrait-frame">
             <div className="hero-portrait">
-              <Image src="/imagenes/yo.jpg" alt="José Luis Rivera Viera" fill unoptimized priority sizes="(max-width: 760px) 240px, 360px" className="object-cover" />
+              <Image src={portrait} alt="José Luis Rivera Viera" fill preload placeholder="blur" sizes="(max-width: 760px) 92vw, 360px" className="object-cover" />
             </div>
           </div>
           <figcaption className="hero-location">

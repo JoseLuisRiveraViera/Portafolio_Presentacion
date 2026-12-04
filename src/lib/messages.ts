@@ -4,6 +4,7 @@ const es = {
   metadata: {
     title: "José Luis Rivera Viera | Portafolio",
     description: "José Luis Rivera Viera. Desarrollo de software multiplataforma, aplicaciones web y proyectos con propósito. Explora mi trabajo, experiencia y formación.",
+    jobTitle: "Desarrollador de software multiplataforma",
   },
   common: { newTab: "abre en una nueva pestaña", close: "Cerrar", image: "imagen", video: "Video" },
   navigation: { skip: "Saltar al contenido", home: "JLRV.dev, inicio", label: "Navegación principal", projects: "Proyectos", about: "Sobre mí", contact: "Hablemos", top: "Volver arriba" },
@@ -99,6 +100,7 @@ const en: Messages = {
   metadata: {
     title: "José Luis Rivera Viera | Portfolio",
     description: "José Luis Rivera Viera. Multiplatform software development, web applications and purposeful projects. Explore my work, experience and education.",
+    jobTitle: "Multiplatform software developer",
   },
   common: { newTab: "opens in a new tab", close: "Close", image: "image", video: "Video" },
   navigation: { skip: "Skip to content", home: "JLRV.dev, home", label: "Main navigation", projects: "Projects", about: "About me", contact: "Let's talk", top: "Back to top" },

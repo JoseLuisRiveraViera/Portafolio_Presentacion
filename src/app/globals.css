@@ -655,13 +655,12 @@ html[data-scrolled] .site-header { box-shadow: 0 16px 36px -28px #20101b66; }
   .hero-description { font-size: 15.5px; }
   .hero-actions { gap: 10px; margin-top: 28px; }
   .hero-actions > a { flex: 1 1 auto; min-height: 48px; }
-  .hero-person { display: flex; align-items: center; gap: 16px; justify-self: stretch; max-width: none; padding: 10px 12px 10px 10px; border: 1px solid var(--border); border-radius: 18px; background: var(--tile); }
-  .hero-portrait-frame { flex: 0 0 64px; }
-  .hero-portrait-frame::before, .hero-portrait-frame::after { content: none; }
-  .hero-portrait { height: 72px; aspect-ratio: auto; border-radius: 12px; box-shadow: none; }
-  /* The full-length photo is zoomed onto the face in the small mobile card. */
-  .hero-portrait img { object-position: 50% 20%; scale: 1.9; transform-origin: 50% 30%; }
-  .hero-location { flex: 1; min-width: 0; padding-top: 0; font-size: 13px; line-height: 1.5; }
+  /* Phones get the full portrait with the same frame and dot grid, scaled down; the frame leaves room on the right. */
+  .hero-person { justify-self: start; width: calc(100% - 16px); max-width: 400px; }
+  .hero-portrait-frame::before { inset: 14px -14px -14px 14px; border-radius: 20px; }
+  .hero-portrait-frame::after { top: -18px; left: -18px; width: 96px; height: 96px; background-size: 12px 12px; }
+  .hero-portrait { border-radius: 18px; }
+  .hero-location { padding-top: 30px; font-size: 13px; line-height: 1.5; }
   .hero-facts { grid-template-columns: 1fr; margin-top: 4px; }
   .hero-facts > div, .hero-facts > div:first-child { display: grid; grid-template-columns: minmax(0, 8.25rem) minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 14px 0; }
   .hero-facts > div + div { border-inline-start: 0; border-top: 1px solid var(--border); }

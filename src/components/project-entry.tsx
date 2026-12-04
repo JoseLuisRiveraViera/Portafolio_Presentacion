@@ -5,7 +5,13 @@ import type { PortfolioProject } from "@/lib/portfolio";
 import type { Locale } from "@/lib/locale";
 import { messages } from "@/lib/messages";
 
-function ProjectCover({ project, viewsLabel }: { project: PortfolioProject; viewsLabel: string }) {
+// Optimized sizes: a cover spans the full column on phones, half the grid on tablets and about 560px on desktop.
+const coverSizes = "(max-width: 760px) 100vw, (max-width: 1050px) 50vw, 560px";
+// A phone inside a cover is roughly 90px wide on small screens and 140px on desktop.
+const coverScreenSizes = "(max-width: 1050px) 100px, 150px";
+
+function ProjectCover({ project, viewsLabel, eager }: { project: PortfolioProject; viewsLabel: string; eager: boolean }) {
+  const loading = eager ? "eager" : "lazy";
   return (
     <>
       {project.screens?.length ? (
@@ -13,13 +19,13 @@ function ProjectCover({ project, viewsLabel }: { project: PortfolioProject; view
           {project.screens.map((screen) => (
             <span className="device-frame" key={screen}>
               <span className="device-screen">
-                <Image src={screen} alt="" fill unoptimized loading="eager" sizes="(max-width: 760px) 150px, 200px" />
+                <Image src={screen} alt="" fill loading={loading} sizes={coverScreenSizes} />
               </span>
             </span>
           ))}
         </span>
       ) : (
-        <Image src={project.image} alt={project.alt} fill unoptimized loading="eager" sizes="(max-width: 760px) 90vw, 600px" className="object-contain" />
+        <Image src={project.image} alt={project.alt} fill loading={loading} sizes={coverSizes} className="object-contain" />
       )}
       <span className="project-image-arrow" aria-hidden="true">
         {project.images?.length ? (
@@ -56,11 +62,11 @@ export function ProjectEntry({ project, locale, index }: { project: PortfolioPro
       <div className="project-media" data-reveal="media" data-reveal-delay={revealDelay}>
         {gallery ? (
           <ProjectModal {...gallery} triggerLabel={`${t.projects.explore} ${project.title}`} triggerClassName="project-image">
-            <ProjectCover project={project} viewsLabel={t.projects.views} />
+            <ProjectCover project={project} viewsLabel={t.projects.views} eager={index < 2} />
           </ProjectModal>
         ) : (
           <a href={project.href} target="_blank" rel="noopener noreferrer" className="project-image" aria-label={`${t.projects.view} ${project.title} (${t.common.newTab})`}>
-            <ProjectCover project={project} viewsLabel={t.projects.views} />
+            <ProjectCover project={project} viewsLabel={t.projects.views} eager={index < 2} />
           </a>
         )}
       </div>
